@@ -3,122 +3,83 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LEENAI Profit Checker v1.12</title>
-<script src="https://unpkg.com/@azure/msal-browser@2.38.3/lib/msal-browser.min.js"></script>
+<link id="leenaiFavicon" rel="icon">
+<link rel="stylesheet" href="https://mhlee205.github.io/LEENAI_COMMON/v1/leenai-common.css">
+<script src="https://mhlee205.github.io/LEENAI_COMMON/v1/leenai-common.js"></script>
+<script>if(!window.LEENAI){document.addEventListener('DOMContentLoaded',function(){document.body.innerHTML='<div style="padding:40px;font-family:sans-serif">共通ファイルの読み込みに失敗しました。ページを再読み込みしてください。</div>';});}</script>
 <script src="https://cdn.sheetjs.com/xlsx-0.20.0/package/dist/xlsx.full.min.js"></script>
 <style>
-:root{--bg:#0f1117;--sf:#1a1d27;--sf2:#22263a;--sf3:#2a2f46;--bd:#2e3350;--tx:#e2e8f0;--tx2:#8892a4;--tx3:#4a5568;--ac:#4f8ef7;--ok:#22c55e;--wn:#f59e0b;--dg:#ef4444;--info:#38bdf8;--r:10px;}
-[data-theme="light"]{--bg:#FAF9F8;--sf:#FFFFFF;--sf2:#F3F2F1;--sf3:#EDEBE9;--bd:#E1DFDD;--tx:#201F1E;--tx2:#3B3A39;--tx3:#706E6C;--ac:#0F6CBD;--ok:#16a34a;--wn:#d97706;--dg:#dc2626;--info:#0284c7;}
-[data-theme="leenai"]{--bg:#DCEBD8;--sf:#F0F5EF;--sf2:#D4E8D0;--sf3:#C5DCC0;--bd:#A8C8A3;--tx:#1F2A22;--tx2:#2E4032;--tx3:#4E6055;--ac:#2F6B45;--ok:#16a34a;--wn:#d97706;--dg:#dc2626;--info:#0284c7;}
-[data-theme="focus"]{--bg:#D8DDE8;--sf:#EDF0F5;--sf2:#CDD4E0;--sf3:#BEC8D6;--bd:#9DAABE;--tx:#202733;--tx2:#2E3A4A;--tx3:#4E5D6E;--ac:#315F9E;--ok:#16a34a;--wn:#d97706;--dg:#dc2626;--info:#0284c7;}
-*{box-sizing:border-box;margin:0;padding:0;}
-body{font-family:'Segoe UI','Noto Sans JP',sans-serif;background:var(--bg);color:var(--tx);font-size:13px;}
-.hd{background:var(--sf);border-bottom:1px solid var(--bd);padding:0 20px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:200;height:46px;}
-.logo{font-size:17px;font-weight:800;letter-spacing:1px;}.logo span{color:var(--ac);}
-.hd-sub{font-size:11px;color:var(--ac);font-weight:600;}
-.hd-user{font-size:12px;background:rgba(79,142,247,.15);color:var(--ac);padding:3px 10px;border-radius:12px;}
-.hd-gap{flex:1;}
+/* ── E-05 固有 CSS ── */
+:root{--r:10px;}
+body{font-size:13px;}
 .main{max-width:1640px;margin:0 auto;padding:12px 16px;}
-.card{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:12px 16px;margin-bottom:10px;}
+.card{background:var(--read);border:1px solid var(--border);border-radius:var(--r);padding:12px 16px;margin-bottom:10px;}
 .btn{padding:6px 14px;border-radius:7px;border:none;cursor:pointer;font-size:12px;font-weight:600;font-family:inherit;transition:opacity .15s;}
 .btn:disabled{opacity:.4;cursor:not-allowed;}
-.btn-ac{background:var(--ac);color:#fff;}.btn-ac:hover:not(:disabled){opacity:.85;}
-.btn-wn{background:var(--wn);color:#000;}.btn-wn:hover:not(:disabled){opacity:.85;}
-.btn-sm{background:var(--sf2);color:var(--tx2);border:1px solid var(--bd);padding:4px 10px;font-size:11px;}
-.btn-sm:hover{color:var(--tx);border-color:var(--ac);}
-.btn-out{background:none;border:1px solid var(--bd);color:var(--tx2);padding:4px 10px;font-size:11px;border-radius:6px;cursor:pointer;}
-.btn-out:hover{border-color:var(--tx2);}
+.btn-ac{background:var(--accent-btn);color:#fff;}.btn-ac:hover:not(:disabled){filter:brightness(1.08);}
+.btn-wn{background:var(--warn);color:#000;}.btn-wn:hover:not(:disabled){opacity:.85;}
+.btn-sm{background:var(--surface2);color:var(--text2);border:1px solid var(--border);padding:4px 10px;font-size:11px;}
+.btn-sm:hover{color:var(--text);border-color:var(--accent);}
+.btn-out{background:none;border:1px solid var(--border);color:var(--text2);padding:4px 10px;font-size:11px;border-radius:6px;cursor:pointer;}
+.btn-out:hover{border-color:var(--text2);}
 .ctrl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;}
-.status-txt{font-size:11px;color:var(--tx2);margin-left:4px;}
+.status-txt{font-size:11px;color:var(--text2);margin-left:4px;}
 .flt{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:10px;}
-.flt select{background:var(--sf2);color:var(--tx);border:1px solid var(--bd);border-radius:7px;padding:4px 10px;font-size:12px;font-family:inherit;cursor:pointer;min-width:110px;}
-.flt select:focus{outline:none;border-color:var(--ac);}
-.sec-hd{font-size:11px;font-weight:700;color:var(--ac);margin-bottom:8px;display:flex;align-items:center;gap:8px;}
-.sec-hd span{flex:1;height:1px;background:var(--bd);}
+.flt select{background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:7px;padding:4px 10px;font-size:12px;font-family:inherit;cursor:pointer;min-width:110px;}
+.flt select:focus{outline:none;border-color:var(--accent);}
+.sec-hd{font-size:11px;font-weight:700;color:var(--accent);margin-bottom:8px;display:flex;align-items:center;gap:8px;}
+.sec-hd span{flex:1;height:1px;background:var(--border);}
 /* Summary table */
 .sum-tbl{width:100%;border-collapse:collapse;font-size:12px;}
-.sum-tbl th{background:var(--sf2);color:var(--tx2);font-size:10px;font-weight:600;padding:5px 10px;border-bottom:1px solid var(--bd);}
+.sum-tbl th{background:var(--frame);color:var(--text);font-size:10px;font-weight:700;padding:5px 10px;border-bottom:1px solid var(--border);}
 .sum-tbl th.r{text-align:right;}
 .sum-tbl th:first-child{text-align:left;}
-.sum-tbl td{padding:5px 10px;border-bottom:1px solid var(--bd);}
+.sum-tbl td{padding:5px 10px;border-bottom:1px solid var(--border);}
 .sum-tbl td.r{text-align:right;}
 .sum-tbl td:first-child{font-weight:600;}
-.sum-tbl tr:hover td{background:var(--sf2);}
-.sum-tbl .tr-total td{font-weight:700;font-size:13px;border-top:2px solid var(--bd);background:var(--sf3);}
-.sum-tbl .tr-exam td{color:var(--dg);font-style:italic;background:rgba(239,68,68,.04);}
-.sum-tbl .tr-final td{font-weight:800;font-size:14px;color:var(--ac);background:rgba(79,142,247,.08);}
-.plus{color:var(--ok);}.minus{color:var(--dg);}
+.sum-tbl tr:hover td{background:var(--surface2);}
+.sum-tbl .tr-total td{font-weight:700;font-size:13px;border-top:2px solid var(--border);background:var(--surface3);}
+.sum-tbl .tr-exam td{color:var(--danger);font-style:italic;background:rgba(239,68,68,.04);}
+.sum-tbl .tr-final td{font-weight:800;font-size:14px;color:var(--accent);background:rgba(79,142,247,.08);}
+.plus{color:var(--ok);}.minus{color:var(--danger);}
 /* Detail table */
 .tbl-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;}
 .tbl-wrap{overflow-x:auto;}
 table.dt{width:100%;border-collapse:collapse;font-size:11px;white-space:nowrap;}
-table.dt th{background:var(--sf2);color:var(--tx2);font-size:10px;font-weight:600;padding:4px 7px;text-align:left;border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:10;}
+table.dt th{background:var(--frame);color:var(--text);font-size:10px;font-weight:700;padding:4px 7px;text-align:left;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:10;}
 table.dt th.r{text-align:right;}
-table.dt td{padding:3px 7px;border-bottom:1px solid var(--bd);}
+table.dt td{padding:3px 7px;border-bottom:1px solid var(--border);}
 table.dt td.r{text-align:right;}
-table.dt tr:hover td{background:var(--sf2);}
+table.dt tr:hover td{background:var(--surface2);}
 .badge{display:inline-block;font-size:10px;font-weight:700;padding:1px 6px;border-radius:4px;}
 .bdg-ok{color:var(--ok);}.bdg-ng{background:#ffcccc;color:#cc0000;}.bdg-lc{color:#888;}
-.ld-wrap{display:flex;align-items:center;gap:10px;padding:30px;justify-content:center;}
-.spinner{width:20px;height:20px;border:2px solid var(--bd);border-top-color:var(--ac);border-radius:50%;animation:spn .6s linear infinite;}
-@keyframes spn{to{transform:rotate(360deg);}}
-.footer{text-align:center;padding:18px 0;font-size:13px;color:var(--ac);border-top:1px solid var(--bd);margin-top:16px;font-weight:600;letter-spacing:1px;}
-/* Login Gate */
-#loginGate{display:flex;position:fixed;inset:0;background:#0f1117;z-index:9999;flex-direction:column;align-items:center;justify-content:center;gap:18px;}
-.gate-logo{font-size:52px;font-weight:900;letter-spacing:4px;color:var(--tx);}
-.gate-logo span{color:var(--ac);}
-.gate-sub{font-size:14px;color:var(--tx2);letter-spacing:3px;}
-.gate-btn{background:var(--ac);color:#fff;border:none;padding:13px 44px;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;letter-spacing:1px;}
-.gate-btn:hover{opacity:.85;}
-.gate-note{font-size:11px;color:var(--tx3);text-align:center;line-height:1.7;}
-.gate-err{color:var(--dg);font-size:12px;padding:6px 14px;background:rgba(239,68,68,.1);border-radius:6px;display:none;max-width:360px;text-align:center;}
-/* ── 멀티 드롭다운 필터 ── */
-.multi-drop{position:relative;display:inline-block;}
-.mdb{background:var(--sf2);border:1px solid var(--bd);border-radius:var(--r);padding:5px 10px;cursor:pointer;font-size:13px;color:var(--tx);white-space:nowrap;min-width:70px;transition:border-color .2s;display:inline-flex;align-items:center;gap:4px;}
-.mdb:hover{border-color:var(--ac);}
-.mdc{background:var(--ac);color:#fff;border-radius:10px;padding:1px 7px;font-size:11px;font-weight:700;display:none;}
-.mdc.on{display:inline;}
-.mdp{display:none;position:absolute;top:calc(100% + 4px);left:0;z-index:300;background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);min-width:170px;max-height:230px;overflow-y:auto;box-shadow:0 6px 20px rgba(0,0,0,.35);}
-.mdp.open{display:block;}
-.mdp label{display:flex;align-items:center;gap:8px;padding:7px 13px;cursor:pointer;font-size:13px;color:var(--tx);transition:background .15s;}
-.mdp label:hover{background:var(--sf2);}
-.mdp input[type=checkbox]{accent-color:var(--ac);width:14px;height:14px;flex-shrink:0;}
-.mdp-hd{padding:7px 13px 6px;border-bottom:1px solid var(--bd);}
-.mdp-all{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--tx);cursor:pointer;font-weight:600;}
-.mdp-all:hover{color:var(--ac);}
-.mdp-sep{height:1px;background:var(--bd);margin:0;}
 .hid{display:none!important;}
-.sys-badge{font-size:10px;font-weight:700;background:rgba(79,142,247,.15);color:var(--ac);padding:2px 8px;border-radius:4px;letter-spacing:0.5px;border:1px solid rgba(79,142,247,.3);}
+.sys-badge{font-size:10px;font-weight:700;background:rgba(79,142,247,.15);color:var(--accent);padding:2px 8px;border-radius:4px;letter-spacing:0.5px;border:1px solid rgba(79,142,247,.3);}
+/* multi-drop */
+.multi-drop{position:relative;display:inline-block;}
+.mdb{background:var(--surface2);border:1px solid var(--border);border-radius:var(--r);padding:5px 10px;cursor:pointer;font-size:13px;color:var(--text);white-space:nowrap;min-width:70px;transition:border-color .2s;display:inline-flex;align-items:center;gap:4px;}
+.mdb:hover{border-color:var(--accent);}
+.mdc{background:var(--accent);color:#fff;border-radius:10px;padding:1px 7px;font-size:11px;font-weight:700;display:none;}
+.mdc.on{display:inline;}
+.mdp{display:none;position:absolute;top:calc(100% + 4px);left:0;z-index:300;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);min-width:170px;max-height:230px;overflow-y:auto;box-shadow:0 6px 20px rgba(0,0,0,.35);}
+.mdp.open{display:block;}
+.mdp label{display:flex;align-items:center;gap:8px;padding:7px 13px;cursor:pointer;font-size:13px;color:var(--text);transition:background .15s;}
+.mdp label:hover{background:var(--surface2);}
+.mdp input[type=checkbox]{accent-color:var(--accent);width:14px;height:14px;flex-shrink:0;}
+.mdp-hd{padding:7px 13px 6px;border-bottom:1px solid var(--border);}
+.mdp-all{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text);cursor:pointer;font-weight:600;}
+.mdp-all:hover{color:var(--accent);}
+.mdp-sep{height:1px;background:var(--border);margin:0;}
 </style>
 </head>
 <body>
 
-<!-- ── Login Gate ─────────────────────────────────────── -->
-<div id="loginGate">
-  <div class="gate-logo">LEEN<span>AI</span></div>
-  <div class="gate-sub">Profit Checker</div>
-  <div style="font-size:11px;font-weight:700;letter-spacing:2px;color:var(--ac);background:rgba(79,142,247,.12);border:1px solid rgba(79,142,247,.3);padding:3px 14px;border-radius:5px;">SYS-E-05</div>
-  <button class="gate-btn" id="gateLoginBtn" onclick="login()">Microsoft ログイン</button>
-  <div class="gate-note">LEENAI-ShippingSchedule アカウントでログインしてください<br>ポップアップブロックを解除してからお試しください</div>
-  <div id="gateErr" class="gate-err"></div>
-</div>
-
-<!-- ── Main App ───────────────────────────────────────── -->
-<div id="appMain" class="hid">
-  <div class="hd">
-    <div class="logo">LEEN<span>AI</span></div>
-    <div class="hd-sub">Profit Checker | v1.12</div>
-    <span class="sys-badge">SYS-E-05</span>
-    <div id="hdUser" class="hd-user" style="display:none;"></div>
-    <div class="hd-gap"></div>
-    <button class="btn-out" id="themeToggleBtn" onclick="toggleTheme()">🌙 ダーク</button>
-    <button class="btn btn-sm" onclick="logout()">ログアウト</button>
-  </div>
-
+<div id="app" style="display:none">
+  <!-- ln-header は LEENAI が挿入 -->
   <div class="main">
     <!-- Control bar -->
     <div class="ctrl">
-      <select id="selYear" onchange="loadData()" style="background:var(--sf2);color:var(--tx);border:1px solid var(--bd);border-radius:7px;padding:5px 12px;font-size:13px;font-family:inherit;font-weight:700;cursor:pointer;"></select>
+      <select id="selYear" onchange="loadData()" style="background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:7px;padding:5px 12px;font-size:13px;font-family:inherit;font-weight:700;cursor:pointer;"></select>
       <button class="btn btn-ac" id="btnLoad" onclick="loadData()">データ読込</button>
       <button class="btn btn-wn" id="btnExcel" onclick="exportExcel()" disabled>Excel 내보내기</button>
       <span class="status-txt" id="statusTxt">年度を選択してデータ読込ボタンを押してください。</span>
@@ -127,7 +88,7 @@ table.dt tr:hover td{background:var(--sf2);}
     <!-- Filter bar -->
     <div class="flt">
       <select id="fltMonthFrom" onchange="applyFilters()"><option value="">月From ▼</option></select>
-      <span style="color:var(--tx2);font-size:12px;padding:0 2px;">〜</span>
+      <span style="color:var(--text2);font-size:12px;padding:0 2px;">〜</span>
       <select id="fltMonthTo" onchange="applyFilters()"><option value="">月To ▼</option></select>
       <div class="multi-drop" id="fltItem">
         <button class="mdb" onclick="toggleDrop('fltItem')">Item <span class="mdc" id="fltItem-c"></span></button>
@@ -176,28 +137,16 @@ table.dt tr:hover td{background:var(--sf2);}
         <table class="dt" id="dtTable"></table>
       </div>
     </div>
-
-    <div class="footer">✦ Powered by LEENAI Automation System</div>
   </div>
+  <!-- ln-footer は LEENAI が挿入 -->
 </div>
 
 <script>
 // ══════════════════════════════════════════════════
-//  MSAL CONFIG
+//  CONSTANTS
 // ══════════════════════════════════════════════════
-const msalConfig = {
-  auth: {
-    clientId: "f071a165-5e9b-44bf-b6a1-baba654524db",
-    authority: "https://login.microsoftonline.com/a56988ff-c2b8-4df8-9727-889ad4205198",
-    redirectUri: "https://mhlee205.github.io/PROFIT_TOOL/"
-  },
-  cache: { cacheLocation: "sessionStorage" }
-};
-const loginRequest = { scopes: ["https://orgde512c6f.crm7.dynamics.com/.default"] };
-const msalInstance = new msal.PublicClientApplication(msalConfig);
 const API = "https://orgde512c6f.crm7.dynamics.com/api/data/v9.2";
 
-let token = null;
 let allRows = [];
 let filteredRows = [];
 let otherExpMap = {};
@@ -217,42 +166,22 @@ let showAll = false;
 })();
 
 // ══════════════════════════════════════════════════
-//  AUTH
+//  LEENAI 共通 初期化
 // ══════════════════════════════════════════════════
-async function login() {
-  const btn = document.getElementById('gateLoginBtn');
-  btn.disabled = true;
-  btn.textContent = 'ログイン中...';
-  try {
-    const resp = await msalInstance.loginPopup(loginRequest);
-    msalInstance.setActiveAccount(resp.account);
-    token = await getToken();
-    document.getElementById('loginGate').classList.add('hid');
-    document.getElementById('appMain').classList.remove('hid');
-    const userEl = document.getElementById('hdUser');
-    userEl.textContent = resp.account.username;
-    userEl.style.display = '';
-  } catch(e) {
-    showGateErr(e.message || 'ログイン失敗。ポップアップブロックを確認してください。');
-    btn.disabled = false;
-    btn.textContent = 'Microsoft ログイン';
-  }
+function startTool() {
+  var u = LEENAI.user;
+  if (u) setStatus('ログイン完了: ' + u.name);
 }
 
-async function getToken() {
-  try {
-    const r = await msalInstance.acquireTokenSilent(loginRequest);
-    return r.accessToken;
-  } catch {
-    const r = await msalInstance.acquireTokenPopup(loginRequest);
-    return r.accessToken;
-  }
-}
-
-function logout() {
-  msalInstance.logoutPopup();
-  setTimeout(() => location.reload(), 500);
-}
+LEENAI.init({
+  sys:      'E-05',
+  name:     '利益計算ツール',
+  version:  '2.0',
+  date:     '2026-10-08',
+  desc:     'コンテナ情報・販売明細・購買情報から利益を算出します',
+  onReady:  startTool,
+  needGraph: false,
+});
 
 // ══════════════════════════════════════════════════
 //  FETCH (with pagination)
@@ -260,9 +189,10 @@ function logout() {
 async function fetchAll(url) {
   let results = [], nextUrl = url, retried = false;
   while (nextUrl) {
+    const tok = await LEENAI.auth.token('dataverse');
     const res = await fetch(nextUrl, {
       headers: {
-        'Authorization': `Bearer ${token}`,
+        'Authorization': `Bearer ${tok}`,
         'OData-MaxVersion': '4.0',
         'OData-Version': '4.0',
         'Accept': 'application/json',
@@ -271,8 +201,7 @@ async function fetchAll(url) {
     });
     if (res.status === 401 && !retried) {
       retried = true;
-      token = await getToken();
-      continue;
+      continue; // LEENAI.auth.token が自動更新するので次ループでリトライ
     }
     if (!res.ok) {
       const body = await res.text();
@@ -301,8 +230,6 @@ async function loadData() {
   setStatus('データ読込中...');
 
   try {
-    token = await getToken();
-
     // Main OData query
     const sel = 'crcf9_dray_cost,crcf9_incoterms,crcf9_other_expense,crcf9_purchase_price,_crcf9_booking_detail_id_value,_crcf9_booking_id_value,crcf9_n_w';
 
@@ -594,7 +521,7 @@ function updateDropCount(id) {
   if (!badge) return;
   const allChk = document.getElementById(id + '-all');
   if (allChk && allChk.checked) {
-    badge.textContent = ''; badge.classList.remove('on');  // 전체 선택 = 배지 숨김
+    badge.textContent = ''; badge.classList.remove('on');
   } else {
     const cnt = document.querySelectorAll(`#${id}-p input.item-chk:checked`).length;
     badge.textContent = cnt || ''; badge.classList.toggle('on', cnt > 0);
@@ -603,11 +530,10 @@ function updateDropCount(id) {
 
 function getSelected(id) {
   const allChk = document.getElementById(id + '-all');
-  if (allChk && allChk.checked) return null;  // 전체 선택 → 필터 없음
+  if (allChk && allChk.checked) return null;
   return new Set([...document.querySelectorAll(`#${id}-p input.item-chk:checked`)].map(c => c.value));
 }
 
-// 전체선택 토글 (헤더 체크박스)
 function toggleAll(id) {
   const allChk = document.getElementById(id + '-all');
   document.querySelectorAll(`#${id}-p input.item-chk`)
@@ -616,7 +542,6 @@ function toggleAll(id) {
   applyFilters();
 }
 
-// 개별 체크 시 전체선택 체크박스 동기화
 function onItemChk(id) {
   const allChk = document.getElementById(id + '-all');
   if (!allChk) return;
@@ -632,7 +557,6 @@ function toggleDrop(id) {
   if (!isOpen) panel.classList.add('open');
 }
 
-// 외부 클릭 시 드롭다운 닫기
 document.addEventListener('click', e => {
   if (!e.target.closest('.multi-drop')) {
     document.querySelectorAll('.mdp.open').forEach(p => p.classList.remove('open'));
@@ -674,7 +598,7 @@ function clearFilters() {
   document.getElementById('fltMonthTo').value = '';
   ['fltItem','fltBuyer','fltSection','fltPacker','fltShipLine','fltPOL','fltPOD'].forEach(id => {
     const allChk = document.getElementById(id + '-all');
-    if (allChk) allChk.checked = true;  // 전체선택 복원
+    if (allChk) allChk.checked = true;
     document.querySelectorAll(`#${id}-p input.item-chk`).forEach(c => c.checked = true);
     updateDropCount(id);
   });
@@ -809,7 +733,7 @@ function renderDetail(rows) {
       if (c.badge) return `<td>${mkBadge(v)}</td>`;
       const cls = c.r ? 'r' : '';
       if (c.fmt === 'y') {
-        const col = c.profit ? (Number(v)>=0 ? 'var(--ok)' : 'var(--dg)') : '';
+        const col = c.profit ? (Number(v)>=0 ? 'var(--ok)' : 'var(--danger)') : '';
         return `<td class="${cls}" style="${col?`color:${col}`:''}"> ${fmtY(v)}</td>`;
       }
       if (c.fmt === 'mt') return `<td class="${cls}">${fmtMT(v)}</td>`;
@@ -882,37 +806,8 @@ function esc(s) {
 function setStatus(msg, isErr=false) {
   const el = document.getElementById('statusTxt');
   el.textContent = msg;
-  el.style.color = isErr ? 'var(--dg)' : 'var(--tx2)';
+  el.style.color = isErr ? 'var(--danger)' : 'var(--text2)';
 }
-function showGateErr(msg) {
-  const el = document.getElementById('gateErr');
-  el.textContent = msg;
-  el.style.display = '';
-}
-// 4단계 순환: dark → light → leenai → focus → dark  (§13 v1.8 준거)
-function toggleTheme() {
-  const html = document.documentElement;
-  const cur = html.getAttribute('data-theme') || 'dark';
-  const order = ['dark', 'light', 'leenai', 'focus'];
-  const next = order[(order.indexOf(cur) + 1) % order.length];
-  html.setAttribute('data-theme', next);
-  localStorage.setItem('leenai_theme', next);
-  updateThemeBtn(next);
-}
-
-function updateThemeBtn(theme) {
-  const btn = document.getElementById('themeToggleBtn');
-  if (!btn) return;
-  const labels = { dark:'🌙 ダーク', light:'☀️ ライト', leenai:'🌿 LEENAI', focus:'🎯 FOCUS' };
-  btn.textContent = labels[theme] || '🌙 ダーク';
-}
-
-// 이전 테마 자동 복원 (§13 IIFE)
-(function() {
-  const saved = localStorage.getItem('leenai_theme') || 'dark';
-  document.documentElement.setAttribute('data-theme', saved);
-  document.addEventListener('DOMContentLoaded', () => updateThemeBtn(saved));
-})();
 </script>
 </body>
 </html>
