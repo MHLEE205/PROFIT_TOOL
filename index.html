@@ -157,7 +157,8 @@ let showAll = false;
   const cur = new Date().getFullYear();
   const sel = document.getElementById('selYear');
   sel.innerHTML = '';
-  for (let y = cur; y >= cur - 4; y--) {
+  // v2.1: 翌年(BL ETD が来年の船)も選べるよう cur+1 から表示
+  for (let y = cur + 1; y >= cur - 4; y--) {
     const o = document.createElement('option');
     o.value = y; o.textContent = y + '年';
     sel.appendChild(o);
@@ -176,8 +177,8 @@ function startTool() {
 LEENAI.init({
   sys:      'E-05',
   name:     '利益計算ツール',
-  version:  '2.0',
-  date:     '2026-10-08',
+  version:  '2.1',
+  date:     '2026-12-21',
   desc:     'コンテナ情報・販売明細・購買情報から利益を算出します',
   onReady:  startTool,
   needGraph: false,
